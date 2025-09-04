@@ -1,0 +1,172 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent1:#6EE7B7;
+  --accent2:#60A5FA;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* Global reset */
+*{box-sizing:border-box;}
+html,body,#root{height:100%;}
+body{
+  margin:0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg), #071022 120%);
+  color: #e6eef6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.container{
+  max-width:1200px;
+  margin:28px auto;
+  display:flex;
+  gap:20px;
+  padding:0 18px;
+}
+
+/* Navbar */
+nav.nav{
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:0 auto;
+  padding:12px 18px;
+}
+.logo{
+  font-weight:700;
+  color:var(--accent1);
+  letter-spacing:0.3px;
+  transition: all 0.3s ease;
+}
+.logo:hover{
+  transform: scale(1.05);
+  text-shadow: 0 0 10px var(--accent1), 0 0 20px var(--accent2);
+}
+.nav-right a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:14px;
+  font-size:0.95rem;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-right a:hover{
+  color:var(--accent2);
+  text-shadow: 0 0 5px var(--accent2);
+}
+
+/* Layout */
+.left{flex:1;}
+.right{flex:1; max-width:480px;}
+
+/* Headings */
+h1{margin:8px 0 4px; font-size:28px;}
+.subtitle{margin:0 0 14px; color:var(--muted);}
+
+/* Cards */
+.card{
+  background: rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 25px rgba(2,6,23,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(2,6,23,0.7), 0 0 15px rgba(96,165,250,0.3);
+}
+
+/* Form */
+.form .label{font-size:0.9rem; color:var(--muted); margin-top:6px;}
+.input{
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  margin-top:6px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color: #e9f1fb;
+  outline:none;
+  transition: all 0.3s ease;
+}
+.input:focus{
+  border-color: var(--accent2);
+  box-shadow: 0 0 10px var(--accent2);
+}
+.input.small{width:120px;}
+
+/* Buttons */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+.btn{
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color: #e6eef6;
+  cursor:pointer;
+  font-weight:500;
+  transition: all 0.3s ease;
+}
+.btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 10px var(--accent2);
+}
+.btn.primary{
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #022;
+  border:none;
+  font-weight:600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.btn.primary:hover{
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 15px var(--accent2);
+}
+.btn.danger{
+  background:transparent;
+  color:#ffb3b3;
+  border:1px solid rgba(255,100,100,0.08);
+}
+.btn.danger:hover{
+  box-shadow: 0 0 8px #ff6b6b;
+}
+
+/* Errors / muted */
+.error{color:#ffb3b3; margin-top:8px;}
+.muted{color:var(--muted); font-size:0.85rem;}
+
+/* Stats */
+.stats{display:flex; justify-content:space-between; gap:12px; align-items:center;}
+.stat-number{font-size:20px; font-weight:700;}
+.stat-label{color:var(--muted);}
+
+/* Link cards grid */
+.links-grid{display:grid; grid-template-columns: 1fr; gap:12px;}
+@media(min-width:900px){ .links-grid{grid-template-columns: 1fr 1fr;} }
+.link-card .link-top {margin-bottom:8px;}
+.link-card .long-url{font-size:0.95rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.link-card .short-url{font-size:0.9rem; color:var(--accent2);}
+.link-card .meta{display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:0.85rem; margin-bottom:10px;}
+.card-actions{display:flex; gap:8px;}
+.link-card.expired { opacity:0.6; border-left:4px solid rgba(255,70,70,0.1);}
+
+/* Footer */
+.footer{max-width:1200px; margin:12px auto; padding:8px 18px; color:var(--muted); font-size:0.85rem;}
+
+/* Small tweaks */
+.small{font-size:0.85rem;}
